@@ -6,6 +6,12 @@ window.AFFILIATES = {
     "cta": "Unlock Full Migration Pro ($19 One-Time) \u2192",
     "status": "placeholder"
   },
+  "hostinger": {
+    "name": "Hostinger Hosting (WordPress & Static Migration)",
+    "url": "https://www.hostinger.com/",
+    "cta": "Move to Hostinger \u2192",
+    "status": "placeholder_affiliate_40pct"
+  },
   "weebly_notice": {
     "name": "Official Weebly Global Operations Notice",
     "url": "https://www.weebly.com/app/help/us/en/topics/changes-to-weebly-global-operations",
