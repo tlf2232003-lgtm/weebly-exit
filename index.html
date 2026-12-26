@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <title>WeeblyExit — Offline Weebly Archive ZIP Auditor, 301 Redirects &amp; WP Export</title>
+  <meta name="description" content="Audit your Weebly Archive ZIP 100% offline before login closes (direct Weebly Jan 11, 2027; resellers may close earlier). Catch broken images, missing blog/store data, export 301 redirects, clean static ZIP &amp; WordPress WXR.">
+  <link rel="canonical" href="https://tlf2232003-lgtm.github.io/weebly-exit/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="WeeblyExit — Offline Weebly Archive ZIP Auditor &amp; Migration Exporter">
+  <meta property="og:description" content="100% offline (CSP connect-src 'none'). Audit Weebly Archive ZIPs for broken links/images &amp; missing blog/store/forms, generate _redirects/.htaccess/vercel.json 301s, and export clean static ZIP or WordPress WXR.">
+  <meta property="og:url" content="https://tlf2232003-lgtm.github.io/weebly-exit/">
+  <meta property="og:image" content="https://tlf2232003-lgtm.github.io/weebly-exit/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WeeblyExit — Offline Weebly Archive ZIP Auditor &amp; 301 Redirect Generator">
+  <meta name="twitter:description" content="Direct Weebly login ends Jan 11, 2027 (resellers may close earlier). Audit your Archive ZIP offline, check for missing blog/store data &amp; generate 301 redirects.">
+  <meta name="twitter:image" content="https://tlf2232003-lgtm.github.io/weebly-exit/assets/og-image.png">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "WeeblyExit",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web Browser (100% Offline)",
+    "description": "100% offline Weebly Archive ZIP auditor, 301 redirect generator (_redirects, .htaccess, vercel.json), static site cleaner, and WordPress WXR exporter.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@context": "https://schema.org",
+        "@type": "Question",
+        "name": "When does Weebly login close for the 67 affected countries?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For direct Weebly accounts in the 67 affected countries, sites were unpublished on September 27, 2026 and account login remains available through January 11, 2027. Reseller accounts (such as Network Solutions) may have earlier cutoff dates—always check the notice from your own provider."
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Question",
+        "name": "Does the Weebly Archive ZIP include my blog, store, and form submissions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your Weebly Archive ZIP may omit database-backed content such as blog posts, online store products, and contact form submissions. Download your separate 'My Data' export before your login cutoff."
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Question",
+        "name": "Does WeeblyExit upload my website Archive ZIP?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. WeeblyExit enforces Content-Security-Policy connect-src 'none' and processes your Archive ZIP strictly inside your browser."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">WeeblyExit</span>
+        <span class="pill pill-safe">CSP: connect-src 'none'</span>
+      </div>
+      <div class="countdown-pill" id="countdown-pill">Direct Login Jan 11, 2027: calculating...</div>
+      <nav class="nav">
+        <a href="#workspace">ZIP Auditor</a>
+        <a href="#pro">Pro ($19)</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="alert-banner">
+        <strong>67-Country Weebly Shutdown Notice:</strong> Direct Weebly accounts stay open for login through <strong>Jan 11, 2027</strong>; reseller accounts (such as Network Solutions) may close earlier—check your provider's notice. <strong>Important:</strong> Your Archive ZIP may omit database-backed <strong>blogs, stores, and forms</strong>—download <strong>My Data</strong> separately too.
+      </div>
+      <h1>Audit Your Weebly Archive ZIP, Fix Old <code>.html</code> Redirects &amp; Export Cleanly — 100% Offline</h1>
+      <p class="hero-sub">Drop your Weebly Archive <code>.zip</code> locally. Inventory every HTML page and image path, catch broken links and missing blog/store/form warnings, generate 301 redirect rules (<code>_redirects</code>, <code>.htaccess</code>, <code>vercel.json</code>), and export a cleaned static ZIP or WordPress WXR.</p>
+
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop Weebly Archive ZIP here">
+        <input id="file-input" type="file" accept=".zip" hidden>
+        <div class="dropzone-icon" aria-hidden="true">100% CLIENT-SIDE &bull; ZERO UPLOADS</div>
+        <div class="dropzone-title">Drop your Weebly Archive <code>.zip</code> here</div>
+        <div class="dropzone-hint">Pure-JS ZIP reader &amp; writer &bull; Works with Wi-Fi turned off</div>
+        <div class="dropzone-actions">
+          <button id="btn-browse" type="button" class="btn btn-primary">Choose Archive ZIP</button>
+          <button id="btn-sample" type="button" class="btn btn-secondary">Load Sample Weebly Archive</button>
+          <button id="btn-clear" type="button" class="btn btn-ghost hidden">Clear Data</button>
+        </div>
+        <div id="status-line" class="status-line">Ready. Nothing leaves your browser.</div>
+      </div>
+
+      <div class="trust-grid">
+        <div class="trust-item"><strong>Broken Links &amp; Missing Data</strong><span>Checks every image &amp; internal link inside the ZIP and flags blog/store/form gaps.</span></div>
+        <div class="trust-item"><strong>301 Redirects (Free)</strong><span>Generates <code>_redirects</code>, <code>.htaccess</code> &amp; <code>vercel.json</code> for legacy <code>.html</code> URLs.</span></div>
+        <div class="trust-item"><strong>Clean Static ZIP &amp; WP WXR</strong><span>Strips Weebly bloat or exports WordPress XML so you can relaunch fast.</span></div>
+      </div>
+    </section>
+
+    <section id="workspace" class="workspace hidden">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">HTML Pages</span>
+          <strong id="kpi-pages" class="kpi-value">0</strong>
+          <span id="kpi-files" class="kpi-sub">0 total files</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Images / Media</span>
+          <strong id="kpi-images" class="kpi-value">0</strong>
+          <span class="kpi-sub">Inside ZIP</span>
+        </div>
+        <div id="kpi-broken-card" class="kpi-card">
+          <span class="kpi-label">Broken Refs</span>
+          <strong id="kpi-broken" class="kpi-value">0</strong>
+          <span class="kpi-sub">Missing imgs/links</span>
+        </div>
+        <div id="kpi-missing-card" class="kpi-card">
+          <span class="kpi-label">DB Content Warnings</span>
+          <strong id="kpi-warnings" class="kpi-value">0</strong>
+          <span class="kpi-sub">Blog / Store / Forms</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">301 Rules Ready</span>
+          <strong id="kpi-redirects" class="kpi-value">0</strong>
+          <span class="kpi-sub">Legacy .html paths</span>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="audit" role="tab" aria-selected="true">1. Archive Health &amp; Warnings</button>
+        <button class="tab" data-tab="redirects" role="tab" aria-selected="false">2. 301 Redirect Configs (Free)</button>
+        <button class="tab" data-tab="exports" role="tab" aria-selected="false">3. Clean Static ZIP &amp; WordPress WXR</button>
+      </div>
+
+      <!-- TAB 1: AUDIT -->
+      <div id="panel-audit" class="panel active">
+        <div class="panel-header">
+          <div>
+            <h2>Archive Completeness &amp; Broken Asset Audit</h2>
+            <p class="muted">Verify what actually made it into your Weebly Archive ZIP before login access closes.</p>
+          </div>
+          <button id="btn-dl-audit-md" type="button" class="btn btn-secondary btn-sm">Download Audit Report (MD)</button>
+        </div>
+
+        <div id="warning-cards" class="warning-grid"></div>
+
+        <h3 class="subhead">Detected HTML Pages</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>Page Title</th>
+                <th>Images</th>
+                <th>Broken Refs</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="pages-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: REDIRECTS -->
+      <div id="panel-redirects" class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Legacy <code>.html</code> &rarr; Clean URL 301 Redirects</h2>
+            <p class="muted">Preserve your Google rankings when moving off Weebly's <code>/page.html</code> URLs.</p>
+          </div>
+          <div class="btn-row">
+            <button id="btn-dl-netlify" type="button" class="btn btn-primary btn-sm">Download _redirects</button>
+            <button id="btn-dl-htaccess" type="button" class="btn btn-secondary btn-sm">Download .htaccess</button>
+            <button id="btn-dl-vercel" type="button" class="btn btn-secondary btn-sm">Download vercel.json</button>
+          </div>
+        </div>
+        <pre id="redirects-preview" class="code-box"></pre>
+      </div>
+
+      <!-- TAB 3: PRO EXPORTS -->
+      <div id="panel-exports" class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Cleaned Static Site &amp; WordPress WXR Exports</h2>
+            <p id="exports-tier-note" class="muted">Free mode previews 1 page of WordPress WXR. Unlock Pro ($19 one-time) for full Cleaned Static Site ZIP &amp; full WordPress WXR XML.</p>
+          </div>
+        </div>
+
+        <div class="export-grid">
+          <article class="export-card">
+            <div class="export-tag">Pro &bull; Static Hosting</div>
+            <h3>Cleaned Static Site Bundle (.zip)</h3>
+            <p>Strips Weebly tracking scripts and dead form-submit endpoints, preserves all your HTML/CSS/images, and bundles <code>_redirects</code>, <code>.htaccess</code> &amp; <code>vercel.json</code> ready for Cloudflare Pages, Netlify, or Vercel.</p>
+            <button id="btn-dl-clean-zip" type="button" class="btn btn-primary btn-sm">Download Cleaned Static ZIP</button>
+          </article>
+
+          <article class="export-card">
+            <div class="export-tag">Pro &bull; WordPress</div>
+            <h3>Basic WordPress WXR (.xml)</h3>
+            <p>Converts your HTML pages (titles, slugs &amp; body content) into a standard WordPress eXtended RSS XML file ready for <em>Tools &rarr; Import &rarr; WordPress</em>.</p>
+            <button id="btn-dl-wxr" type="button" class="btn btn-secondary btn-sm">Download WordPress WXR (.xml)</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pro" class="pro-section">
+      <div class="pro-card">
+        <div class="pro-copy">
+          <span class="pill pill-accent">One-Time $19 &bull; Zero Hosting Lock-In</span>
+          <h2>Export Your Cleaned Static Site ZIP &amp; Full WordPress WXR Offline</h2>
+          <p>Free mode gives you the complete Archive ZIP health audit, broken link/image scan, missing blog/store warnings, and all 301 redirect configs. Upgrade once for full migration bundles.</p>
+          <ul class="pro-list">
+            <li>Cleaned Static Site <code>.zip</code> with Weebly bloat stripped + 301 configs bundled</li>
+            <li>Full WordPress WXR <code>.xml</code> covering every HTML page in your archive</li>
+            <li>Includes standalone offline HTML bundle you can run anytime with Wi-Fi off</li>
+          </ul>
+        </div>
+        <div class="pro-cta-box">
+          <div class="price-tag">$19 <span>one-time</span></div>
+          <a id="link-pro-pack" href="https://soldevtools.sell.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">Unlock Full Migration Pro ($19 One-Time) &rarr;</a>
+          <div class="unlock-box">
+            <label for="pro-key-input">Already purchased? Enter Pro code:</label>
+            <div class="unlock-row">
+              <input id="pro-key-input" type="text" class="input" placeholder="WEEBLY-PRO-XXXX">
+              <button id="btn-unlock-pro" type="button" class="btn btn-secondary btn-sm">Unlock</button>
+            </div>
+            <div id="pro-status" class="muted small"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="faq-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3>Why do some users see Dec 26 or Jan 2 instead of Jan 11?</h3>
+          <p>Direct Weebly accounts in the 67 affected countries list login access through <strong>January 11, 2027</strong>. Reseller-managed accounts (such as Network Solutions) can have earlier cutoff dates—always follow the date in your provider's email.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Where are my Weebly blog posts and online store?</h3>
+          <p>Weebly Archive ZIPs typically export static HTML pages and uploaded files, and may omit database-backed blogs, stores, and form entries. Download your <strong>My Data</strong> export separately while login is still open.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does WeeblyExit upload my website backup?</h3>
+          <p>No. WeeblyExit enforces <code>Content-Security-Policy: connect-src 'none'</code> with zero external calls.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>WeeblyExit &bull; Independent offline migration utility (not affiliated with Weebly, Square, or WordPress).</span>
+      <span>100% client-side &bull; CSP <code>connect-src 'none'</code></span>
+    </div>
+  </footer>
+
+  <script src="./assets/affiliates.js"></script>
+  <script src="./assets/weebly.js"></script>
+</body>
+</html>
