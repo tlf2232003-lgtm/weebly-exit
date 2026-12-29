@@ -310,7 +310,7 @@
   }
 
   // --- Browser UI ---
-  const state = { audit: null, isPro: false, activeTab: 'audit' };
+  const state = { audit: null, isPro: (typeof window !== "undefined" && !!window.WEEBLY_EXIT_CONFIG && window.WEEBLY_EXIT_CONFIG.offlinePro === true), activeTab: 'audit' };
   const $ = (id) => document.getElementById(id);
 
   function updateCountdown() {
@@ -323,10 +323,6 @@
 
   function applyAffiliates() {
     const aff = global.AFFILIATES || {};
-    if (aff.pro_pack && $('link-pro-pack')) {
-      $('link-pro-pack').href = aff.pro_pack.url;
-      $('link-pro-pack').textContent = aff.pro_pack.cta;
-    }
   }
 
   function esc(s) {
@@ -406,7 +402,7 @@
     if (!state.audit) return;
     if (!state.isPro) {
       $('pro').scrollIntoView({ behavior: 'smooth' });
-      $('pro-status').textContent = 'Enter a Pro code (WEEBLY-PRO-XXXX) or unlock via SellApp ($19 one-time) for full exports.';
+      $('pro-feature-note').textContent = 'Get the Pro offline package ($19 one-time) for full exports.';
       return;
     }
     cb();
@@ -459,19 +455,40 @@
       downloadBlob('weeblyexit-wordpress.xml', buildWordPressWXR(state.audit, state.isPro), 'application/xml');
     });
 
-    $('btn-unlock-pro').addEventListener('click', () => {
-      const code = ($('pro-key-input').value || '').trim().toUpperCase();
-      if (/^WEEBLY-PRO-[A-Z0-9]{4,}$/.test(code)) {
-        state.isPro = true;
-        $('pro-status').textContent = 'Pro unlocked locally! Full Cleaned Static ZIP & WordPress WXR enabled.';
-        if (state.audit) renderAudit();
-      } else {
-        $('pro-status').textContent = 'Invalid format. Expected WEEBLY-PRO-XXXX from your SellApp receipt.';
-      }
-    });
   }
 
   applyAffiliates();
   bindEvents();
   updateCountdown();
 })(typeof window !== 'undefined' ? window : globalThis);
+
+;(function () {
+  function renderProPurchase() {
+    var cfg = window.WEEBLY_EXIT_CONFIG || {};
+    var box = document.getElementById("pro-purchase");
+    if (!box) return;
+    var price = cfg.proPriceLabel || ("$" + (cfg.proPriceUsd || cfg.priceUsd));
+    if (!/one[ -]?time/i.test(price)) price += " one-time";
+    document.getElementById("pro-purchase-price").textContent = price;
+    var target = document.getElementById("pro-checkout");
+    target.textContent = "";
+    var url = typeof cfg.checkoutUrl === "string" ? cfg.checkoutUrl.trim() : "";
+    if (url && /^https:\/\//i.test(url)) {
+      var link = document.createElement("a");
+      link.id = "pro-get-link";
+      link.className = "btn";
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Get Pro";
+      target.appendChild(link);
+    } else {
+      target.textContent = "Coming soon on SellApp";
+    }
+    if (cfg.offlinePro === true) {
+      target.textContent = "You are using the Pro offline package.";
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderProPurchase);
+  else renderProPurchase();
+})();
